@@ -258,4 +258,13 @@ JSON document with following keys: “ok” - boolean, “msg” - string (messa
 
 **Input:**
 
+    Bulk delete is not supported. Either '_id' or 'name' must be present in the request JSON.
+
+    Sample request JSON:
+
+    {
+        "_id" : "58e81cc37f8b9ac4571ef7c6",
+        "name" : "laptop"
+    }
+
 **Output:**
