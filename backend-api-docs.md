@@ -12,3 +12,7 @@ Use links below to navigate to different documents.
 [Loan](loan-api-doc)
 
 [Log](log-api-doc)
+
+**Notes:**
+
+Due to time constraints, we weren't able to fully implement validations on these APIs. Currently, these APIs only perform minimal checking and may show unexpected behavior. It is suggested to use provided front-end interfaces learn how these APIs work. Implementing full input validation is part of our next milestone.
