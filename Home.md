@@ -1,3 +1,3 @@
 Welcome to the InventoryManagement wiki!
 
-[v1 Routes](backend-api-docs)
+[v1 Documentation](backend-api-docs)
