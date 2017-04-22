@@ -177,36 +177,36 @@ updateOne() calls updateEquipmentType() in src/Core/CoreService.php (line 72 in 
 
 **Input:**
 
-    Either '_id' or 'name' must be present in the request JSON as an identifier.
+Either '_id' or 'name' must be present in the request JSON as an identifier.
 
-    'update_equipment_type' updates an Equipment Type document's fields.
-    This cannot be used to update Equipment Type Attribute.
+'update_equipment_type' updates an Equipment Type document's fields.
+This cannot be used to update Equipment Type Attribute.
 
-    'update_equipment_type_attributes' updates Equipment Type Attributes in an Equipment Type document.
-    '_id' is not update-able and must be presented.
-    All other fields are optional.
+'update_equipment_type_attributes' updates Equipment Type Attributes in an Equipment Type document.
+'_id' is not update-able and must be presented.
+All other fields are optional.
 
-        "unique" - Setting unique from false to true does not affect current Equipments until their next update.
-        Uniqueness check will be applied on the next update or new Equipments.
+"unique" - Setting unique from false to true does not affect current Equipments until their next update.
+Uniqueness check will be applied on the next update or new Equipments.
 
-        "data_type" - This is unsupported in current version.
+"data_type" - This is unsupported in current version.
 
-        "regex" - Just like "unique", changing this does not affect current Equipments until their next update.
-        Regular expression check will be applied to new Equipments or current Equipment's next update.
+"regex" - Just like "unique", changing this does not affect current Equipments until their next update.
+Regular expression check will be applied to new Equipments or current Equipment's next update.
 
-        "enum" - Just like "unique", changing this does not affect current Equipments until their next update.
-        Enum check will be applied to new Equipments or current Equipment's next update.
+"enum" - Just like "unique", changing this does not affect current Equipments until their next update.
+Enum check will be applied to new Equipments or current Equipment's next update.
 
-    'add_equipment_type_attributes' adds new Equipment Type Attribute in an Equipment Type document.
-    All fields are expected in the JSON. This won't affect current Equipments until their next update.
+'add_equipment_type_attributes' adds new Equipment Type Attribute in an Equipment Type document.
+All fields are expected in the JSON. This won't affect current Equipments until their next update.
 
-    'remove_equipment_type_attributes' removes Equipment Type Attributes in an Equipment Type document.
-    MongoId strings are expected. Remove won't be allowed if there is an Equipment Attribute that has this Equipment Type Attribute.
+'remove_equipment_type_attributes' removes Equipment Type Attributes in an Equipment Type document.
+MongoId strings are expected. Remove won't be allowed if there is an Equipment Attribute that has this Equipment Type Attribute.
 
-    Updating this document may not always work as expected since all Equipment documents are dependent
-    on this document. Please refer to the error message for details.
+Updating this document may not always work as expected since all Equipment documents are dependent
+on this document. Please refer to the error message for details.
 
-    Sample request JSON:
+Sample request JSON:
 
     {
     	"_id" : "58e81cc37f8b9ac4571ef7c6",
