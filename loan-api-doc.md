@@ -21,7 +21,7 @@ All fields must be presented.
 
 **Output:**
 
-        {
+    {
       "ok": true,
       "msg": "Successfully created loan.",
       "loan": {
@@ -176,119 +176,61 @@ All fields must be presented.
     }
 
 * **GET /loans/?field=value**
+Slim framework directs the request to get() in src/Controller/LoanController.php
 
-Slim framework directs the request to find() in src/Controller/EquipmentTypeController.php
-
-find() calls getEquipmentType() in src/Core/CoreService.php (line 31 in EquipmentTypeController.php), which then calls getEquipmentType() in src/Core/DAO.php (line 519 in CoreService.php).
+get() calls getLoan() in src/Core/CoreService.php (line 70 in LoanController.php), which then calls getLoan() in src/Core/DAO.php (line 232 in CoreService.php).
 
 **Input:** URL query parameters is under the format: /?field=value. Spaces are denoted with underscores (_) and additional key, value parameters are separated by &. If URL query parameter is empty, this route performs “Get all”.
 
-**Output:** JSON document with following keys: “ok” - boolean, “msg” - string (message), “n” - integer (number of equipment types), “equipment_types” - array of Equipment Type documents.
+This API searches for the exact match and does not support nested search or conditional search.
+'searchField' can be "username".
 
-* **PUT /equipmenttypes**
+**Output:** JSON document with following keys: “ok” - boolean, “msg” - string (message), “n” - integer (number of loans), “loans” - array of Loan documents.
 
-Slim framework directs the request to updateOne() in src/Controller/EquipmentTypeController.php
+* **PUT /loans**
 
-updateOne() calls updateEquipmentType() in src/Core/CoreService.php (line 72 in EquipmentTypeController.php), which then calls updateEquipmentType(), updateEquipmentTypeAttribute(), addEquipmentTypeAttribute(), removeEquipmentTypeAttribute() in src/Core/DAO.php (line 566-589 in CoreService.php).
+Slim framework directs the request to update() in src/Controller/LoanController.php
+
+update() calls updateLoan() in src/Core/CoreService.php (line 53 in LoanController.php), which then calls updateLoan(), addEquipmentToLoan(), removeEquipmentFromLoan() in src/Core/DAO.php (line 276-293 in CoreService.php) based on the request JSON.
 
 **Input:**
-
-Either '_id' or 'name' must be present in the request JSON as an identifier.
-
-'update_equipment_type' updates an Equipment Type document's fields.
-This cannot be used to update Equipment Type Attribute.
-
-'update_equipment_type_attributes' updates Equipment Type Attributes in an Equipment Type document.
-'_id' is not update-able and must be presented.
-All other fields are optional.
-
-"unique" - Setting unique from false to true does not affect current Equipments until their next update.
-Uniqueness check will be applied on the next update or new Equipments.
-
-"data_type" - This is unsupported in current version.
-
-"regex" - Just like "unique", changing this does not affect current Equipments until their next update.
-Regular expression check will be applied to new Equipments or current Equipment's next update.
-
-"enum" - Just like "unique", changing this does not affect current Equipments until their next update.
-Enum check will be applied to new Equipments or current Equipment's next update.
-
-'add_equipment_type_attributes' adds new Equipment Type Attribute in an Equipment Type document.
-All fields are expected in the JSON. This won't affect current Equipments until their next update.
-
-'remove_equipment_type_attributes' removes Equipment Type Attributes in an Equipment Type document.
-MongoId strings are expected. Remove won't be allowed if there is an Equipment Attribute that has this Equipment Type Attribute.
-
-Updating this document may not always work as expected since all Equipment documents are dependent
-on this document. Please refer to the error message for details.
 
 Sample request JSON:
 
     {
-    	"_id" : "58e81cc37f8b9ac4571ef7c6",
-        "name" : "laptop",
+        "_id" : "58fbbbf07f8b9ac357b09638",
 
-    	"update_equipment_type" :
-    	{
-    		"name" : "laptop2",
-    		"comments" : "Changed laptop to laptop2."
-    	},
+        "update_loan" : {
+            "loaned_date" : "2017-01-01 00:00:00",
+            "due_date" : "2017-01-01 00:00:00"
+        },
 
-    	"update_equipment_type_attributes" :
-    	[
-    		{
-    			"_id" : "58e81cc37f8b9ac4571ef7c6",
-    			"name" : "serial_number",
-    			"required" : true,
-    			"unique" : true,
-    			"data_type" : "string",
-    			"regex" : "some regex string",
-    			"help_comment" : "some comment.",
-    			"enum" : false,
-    			"enum_values" : ["value1", "value2", "value3"]
-    		}
-    	],
+        "add_equipments" : [
+            "58fbbbf07f8b9ac357b09638"
+        ],
 
-    	"add_equipment_type_attributes" :
-    	[
-    		{
-    			"name": "serial_number4",
-    			"required": true,
-    			"unique": true,
-    			"data_type" : "string",
-    			"regex" : "some regex string",
-    			"help_comment" : "some comment",
-    			"enum" : false,
-    			"enum_values" : [
-    				"value1", "value2", "value3"
-    			]
-    		}
-    	],
-
-    	"remove_equipment_type_attributes" :
-    	[
-    		"58e81cc37f8b9ac4571ef7c7"
-    	]
+        "remove_equipments" : [
+            "58fbbbf07f8b9ac357b09638"
+        ]
     }
 
 **Output:**
-JSON document with following keys: “ok” - boolean, “msg” - string (message), “updated_equipment_type” - updated Equipment Type document.
+JSON document with following keys: “ok” - boolean, “msg” - string (message), “loan” - updated Loan document.
 
 * **DELETE/loans**
 
-Slim framework directs the request to delete() in src/Controller/EquipmentTypeController.php
+Slim framework directs the request to delete() in src/Controller/LoanController.php
 
-delete() calls deleteEquipmentType() in src/Core/CoreService.php (line 94 in EquipmentTypeController.php), which then calls  deleteEquipmentType() in src/Core/DAO.php (line 632 in CoreService.php).
+delete() calls deleteLoan() in src/Core/CoreService.php (line 99 in EquipmentTypeController.php), which then calls  deleteLoan() in src/Core/DAO.php (line 632 in CoreService.php).
 
 **Input:**
 
-Bulk delete is not supported. Either '_id' or 'name' must be present in the request JSON.
+Bulk delete is not supported. '_id' must be present in the request JSON.
 
 Sample request JSON:
 
     {
-        "_id" : "58e81cc37f8b9ac4571ef7c6",
-        "name" : "laptop"
+        "_id" : "58fbbbf07f8b9ac357b09638"
     }
 
 **Output:**
