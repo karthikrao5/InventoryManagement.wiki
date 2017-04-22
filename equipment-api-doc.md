@@ -144,96 +144,77 @@ find() calls getEquipment() in src/Core/CoreService.php (line 76 in EquipmentCon
 
 **Input:** URL query parameters is under the format: /?field=value. Spaces are denoted with underscores (_) and additional key, value parameters are separated by &. If URL query parameter is empty, this route performs “Get all”.
 
+This API searches for exact match and does not support nested search or conditional search.
+'searchField' cannot be a field in 'equipment_attributes'.
+'searchField' can be "department_tag", "gt_tag", "equipment_type_name", "status", "loaned_to", "created_on", "last_updated", "comment".
+
 **Output:** JSON document with following keys: “ok” - boolean, “msg” - string (message), “n” - integer (number of equipments), “equipments” - array of Equipment documents.
 
 * **PUT /equipments**
 
-Slim framework directs the request to updateOne() in src/Controller/EquipmentTypeController.php
+Slim framework directs the request to updateOne() in src/Controller/EquipmentController.php
 
-updateOne() calls updateEquipmentType() in src/Core/CoreService.php (line 72 in EquipmentTypeController.php), which then calls updateEquipmentType(), updateEquipmentTypeAttribute(), addEquipmentTypeAttribute(), removeEquipmentTypeAttribute() in src/Core/DAO.php (line 566-589 in CoreService.php).
+updateOne() calls updateEquipment() in src/Core/CoreService.php (line 178 in EquipmentController.php), which then calls updateEquipment(), updateEquipmentAttribute(), addEquipmentAttribute(), removeEquipmentAttribute() in src/Core/DAO.php (line 396-419 in CoreService.php) based on the request JSON.
 
 **Input:**
 
-Either '_id' or 'name' must be present in the request JSON as an identifier.
+At least one identifier must be present in the request JSON.
+Identifiers are "_id", "department_tag", and "gt_tag".
 
-'update_equipment_type' updates an Equipment Type document's fields.
-This cannot be used to update Equipment Type Attribute.
+"update_equipment" - Updates fields of Equipment document.
+"department_tag", "gt_tag", "status", "loaned_to", "comments" can be changed.
+It is not possible to change equipment type of an Equipment.
+"equipment_type_name" will be changed by the system if Equipment Type's name is changed.
 
-'update_equipment_type_attributes' updates Equipment Type Attributes in an Equipment Type document.
-'_id' is not update-able and must be presented.
-All other fields are optional.
+"update_equipment_attributes" - Either "_id" or "name" must be present.
+"value" is only field that can be changed and this will be checked against Equipment Type Attribute information.
 
-"unique" - Setting unique from false to true does not affect current Equipments until their next update.
-Uniqueness check will be applied on the next update or new Equipments.
+"add_equipment_attributes" - "name" and "value" must be presented and this will be checked against Equipment Type Attribute information.
 
-"data_type" - This is unsupported in current version.
-
-"regex" - Just like "unique", changing this does not affect current Equipments until their next update.
-Regular expression check will be applied to new Equipments or current Equipment's next update.
-
-"enum" - Just like "unique", changing this does not affect current Equipments until their next update.
-Enum check will be applied to new Equipments or current Equipment's next update.
-
-'add_equipment_type_attributes' adds new Equipment Type Attribute in an Equipment Type document.
-All fields are expected in the JSON. This won't affect current Equipments until their next update.
-
-'remove_equipment_type_attributes' removes Equipment Type Attributes in an Equipment Type document.
-MongoId strings are expected. Remove won't be allowed if there is an Equipment Attribute that has this Equipment Type Attribute.
-
-Updating this document may not always work as expected since all Equipment documents are dependent
-on this document. Please refer to the error message for details.
+"remove_equipment_attributes" - ID string of Equipment Type Attribute must be present. Required attributes cannot be deleted.
 
 Sample request JSON:
 
     {
     	"_id" : "58e81cc37f8b9ac4571ef7c6",
-        "name" : "laptop",
+        "department_tag" : "math-12342",
+    	"gt_tag" : null,
 
-    	"update_equipment_type" :
+    	"update_equipment" :
     	{
-    		"name" : "laptop2",
-    		"comments" : "Changed laptop to laptop2."
+            "department_tag": "math-12342",
+            "gt_tag": null,
+            "status": "loaned",
+            "loaned_to": "bkang61",
+            "comments": "some comment"
     	},
 
-    	"update_equipment_type_attributes" :
+    	"update_equipment_attributes" :
     	[
     		{
     			"_id" : "58e81cc37f8b9ac4571ef7c6",
     			"name" : "serial_number",
-    			"required" : true,
-    			"unique" : true,
-    			"data_type" : "string",
-    			"regex" : "some regex string",
-    			"help_comment" : "some comment.",
-    			"enum" : false,
-    			"enum_values" : ["value1", "value2", "value3"]
+                "value" : "some other value"
     		}
     	],
 
-    	"add_equipment_type_attributes" :
+    	"add_equipment_attributes" :
     	[
     		{
-    			"name": "serial_number4",
-    			"required": true,
-    			"unique": true,
-    			"data_type" : "string",
-    			"regex" : "some regex string",
-    			"help_comment" : "some comment",
-    			"enum" : false,
-    			"enum_values" : [
-    				"value1", "value2", "value3"
-    			]
+                "name" : "serial_number999",
+                "value" : "some value"
     		}
     	],
 
-    	"remove_equipment_type_attributes" :
+    	"remove_equipment_attributes" :
     	[
     		"58e81cc37f8b9ac4571ef7c7"
     	]
     }
 
+
 **Output:**
-JSON document with following keys: “ok” - boolean, “msg” - string (message), “updated_equipment_type” - updated Equipment Type document.
+JSON document with following keys: “ok” - boolean, “msg” - string (message), “updated_equipment” - updated Equipment document.
 
 * **DELETE/equipments**
 
@@ -243,13 +224,17 @@ delete() calls deleteEquipmentType() in src/Core/CoreService.php (line 94 in Equ
 
 **Input:**
 
-Bulk delete is not supported. Either '_id' or 'name' must be present in the request JSON.
+Bulk delete is not supported. One of the following unique identifiers must be presented in the request JSON.
+
+Unique identifiers:
+'_id', 'department_tag', 'gt_tag'
 
 Sample request JSON:
 
     {
         "_id" : "58e81cc37f8b9ac4571ef7c6",
-        "name" : "laptop"
+        "department_tag" : "math-1234",
+        "gt_tag" : "gttag1234"
     }
 
 **Output:**
