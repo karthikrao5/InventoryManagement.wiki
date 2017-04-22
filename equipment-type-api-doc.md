@@ -268,3 +268,5 @@ JSON document with following keys: “ok” - boolean, “msg” - string (messa
     }
 
 **Output:**
+
+JSON document with following keys: “ok” - boolean, “msg” - string (message)
