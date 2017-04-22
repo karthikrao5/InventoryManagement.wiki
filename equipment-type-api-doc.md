@@ -8,21 +8,21 @@ create() calls createEquipmentType() in src/Core/CoreService.php (line 58 in Equ
 
 **Input:**
 
-    Unique identifiers are "name" and "_id". "_id" is used internally.
-    Each Equipment Type Attribute in Equipment Type document must have unique name.
+Unique identifiers are "name" and "_id". "_id" is used internally.
+Each Equipment Type Attribute in Equipment Type document must have unique name.
 
-    "required" - Forces Equipment to have an attribute.
-    "unique" - Enforces uniqueness of given Equipment Attribute. For example, laptop's serial number.
-    "data_type" - Not supported in current version. It is required to have 'data_type' field in request JSON but it is unused and unchecked.
-    "regex" - Enforces value of Equipment Attribute to follow regex format.
-    "enum" - true = set, false = unset. Enforces value of Equipment Attribute to be one of the 'enum_values' element.
-    "enum_values" - If enum is set, value of Equipment Attribute must be one of the 'enum_values' element.
+"required" - Forces Equipment to have an attribute.
+"unique" - Enforces uniqueness of given Equipment Attribute. For example, laptop's serial number.
+"data_type" - Not supported in current version. It is required to have 'data_type' field in request JSON but it is unused and unchecked.
+"regex" - Enforces value of Equipment Attribute to follow regex format.
+"enum" - true = set, false = unset. Enforces value of Equipment Attribute to be one of the 'enum_values' element.
+"enum_values" - If enum is set, value of Equipment Attribute must be one of the 'enum_values' element.
 
-    * "data_type" is unsupported due to current way of searching.
-    Nested search (searching for attribute's fields) and conditional search is not possible.
-    This is one of the milestone on next release.
+* "data_type" is unsupported due to current way of searching.
+Nested search (searching for attribute's fields) and conditional search is not possible.
+This is one of the milestone on next release.
 
-    Sample request JSON:
+Sample request JSON:
 
     {
       "name" : "laptop",
