@@ -266,9 +266,9 @@ delete() calls deleteEquipmentType() in src/Core/CoreService.php (line 94 in Equ
 
 **Input:**
 
-    Bulk delete is not supported. Either '_id' or 'name' must be present in the request JSON.
+Bulk delete is not supported. Either '_id' or 'name' must be present in the request JSON.
 
-    Sample request JSON:
+Sample request JSON:
 
     {
         "_id" : "58e81cc37f8b9ac4571ef7c6",
