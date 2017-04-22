@@ -56,112 +56,65 @@ find() calls getUser() in src/Core/CoreService.php (line 48 in UserController.ph
 
 **Input:** URL query parameters is under the format: /?field=value. Spaces are denoted with underscores (_) and additional key, value parameters are separated by &. If URL query parameter is empty, this route performs “Get all”.
 
+This API searches for the exact match and does not support nested search or conditional search.
+'searchField' can be "username" and "email".
+
 **Output:** JSON document with following keys: “ok” - boolean, “msg” - string (message), “n” - integer (number of users), “users” - array of User documents.
 
 * **PUT /users**
 
-Slim framework directs the request to updateOne() in src/Controller/EquipmentTypeController.php
+Slim framework directs the request to update() in src/Controller/UserController.php
 
-updateOne() calls updateEquipmentType() in src/Core/CoreService.php (line 72 in EquipmentTypeController.php), which then calls updateEquipmentType(), updateEquipmentTypeAttribute(), addEquipmentTypeAttribute(), removeEquipmentTypeAttribute() in src/Core/DAO.php (line 566-589 in CoreService.php).
+update() calls updateUser() in src/Core/CoreService.php (line 100 in UserController.php), which then calls updateUserHelper() in CoreService.php (line 142 in CoreService.php).
 
-**Input:**
-
-Either '_id' or 'name' must be present in the request JSON as an identifier.
-
-'update_equipment_type' updates an Equipment Type document's fields.
-This cannot be used to update Equipment Type Attribute.
-
-'update_equipment_type_attributes' updates Equipment Type Attributes in an Equipment Type document.
-'_id' is not update-able and must be presented.
-All other fields are optional.
-
-"unique" - Setting unique from false to true does not affect current Equipments until their next update.
-Uniqueness check will be applied on the next update or new Equipments.
-
-"data_type" - This is unsupported in current version.
-
-"regex" - Just like "unique", changing this does not affect current Equipments until their next update.
-Regular expression check will be applied to new Equipments or current Equipment's next update.
-
-"enum" - Just like "unique", changing this does not affect current Equipments until their next update.
-Enum check will be applied to new Equipments or current Equipment's next update.
-
-'add_equipment_type_attributes' adds new Equipment Type Attribute in an Equipment Type document.
-All fields are expected in the JSON. This won't affect current Equipments until their next update.
-
-'remove_equipment_type_attributes' removes Equipment Type Attributes in an Equipment Type document.
-MongoId strings are expected. Remove won't be allowed if there is an Equipment Attribute that has this Equipment Type Attribute.
-
-Updating this document may not always work as expected since all Equipment documents are dependent
-on this document. Please refer to the error message for details.
-
-Sample request JSON:
-
-    {
-    	"_id" : "58e81cc37f8b9ac4571ef7c6",
-        "name" : "laptop",
-
-    	"update_equipment_type" :
-    	{
-    		"name" : "laptop2",
-    		"comments" : "Changed laptop to laptop2."
-    	},
-
-    	"update_equipment_type_attributes" :
-    	[
-    		{
-    			"_id" : "58e81cc37f8b9ac4571ef7c6",
-    			"name" : "serial_number",
-    			"required" : true,
-    			"unique" : true,
-    			"data_type" : "string",
-    			"regex" : "some regex string",
-    			"help_comment" : "some comment.",
-    			"enum" : false,
-    			"enum_values" : ["value1", "value2", "value3"]
-    		}
-    	],
-
-    	"add_equipment_type_attributes" :
-    	[
-    		{
-    			"name": "serial_number4",
-    			"required": true,
-    			"unique": true,
-    			"data_type" : "string",
-    			"regex" : "some regex string",
-    			"help_comment" : "some comment",
-    			"enum" : false,
-    			"enum_values" : [
-    				"value1", "value2", "value3"
-    			]
-    		}
-    	],
-
-    	"remove_equipment_type_attributes" :
-    	[
-    		"58e81cc37f8b9ac4571ef7c7"
-    	]
-    }
-
-**Output:**
-JSON document with following keys: “ok” - boolean, “msg” - string (message), “updated_equipment_type” - updated Equipment Type document.
-
-* **DELETE/users**
-
-Slim framework directs the request to delete() in src/Controller/EquipmentTypeController.php
-
-delete() calls deleteEquipmentType() in src/Core/CoreService.php (line 94 in EquipmentTypeController.php), which then calls  deleteEquipmentType() in src/Core/DAO.php (line 632 in CoreService.php).
+updateUserHelper() calls updateUser(), addCurrentLoanToUser(), addPastLoanToUser(), removeCurrentLoanFromUser(), removePastLoanFromUser() in src/Core/DAO.php based on the request JSON. (line 151-184 in CoreService.php)
 
 **Input:**
 
-Bulk delete is not supported. Either '_id' or 'name' must be present in the request JSON.
-
-Sample request JSON:
+Either '_id' or 'username' must be present in the request JSON as an identifier.
 
     {
         "_id" : "58e81cc37f8b9ac4571ef7c6",
-        "name" : "laptop"
+        "username" : "bkang61",
+
+        "edit_user" :
+        {
+            "email" : "bkang61@gmail.com"
+        },
+
+        "add_current_loans" : [
+            "58e81cc37f8b9ac4571ef7c6"
+        ],
+
+        "add_past_loans" : [
+            "58e81cc37f8b9ac4571ef7c6"
+        ],
+
+        "remove_current_loans" : [
+            "58e81cc37f8b9ac4571ef7c6"
+        ],
+
+        "remove_past_loans" : [
+            "58e81cc37f8b9ac4571ef7c6"
+        ]
+    }
+
+**Output:**
+JSON document with following keys: “ok” - boolean, “msg” - string (message), “user” - updated User document.
+
+* **DELETE/users**
+
+Slim framework directs the request to delete() in src/Controller/UserController.php
+
+delete() calls deleteUser() in src/Core/CoreService.php (line 121 in UserController.php), which then calls removeUser() in src/Core/DAO.php (line 205 in CoreService.php).
+
+**Input:**
+
+One of the following identifiers must be presented.
+
+    {
+    	"_id" : "58e81cc37f8b9ac4571ef7c6",
+    	"username" : "bkang61"
     }
 
 **Output:**
