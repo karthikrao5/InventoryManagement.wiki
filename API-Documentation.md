@@ -3,15 +3,15 @@
 This document explains the functionality of backend APIs and I/O formats.
 Use links below to navigate to different documents.
 
-[Equipment Type](Equipment Type Routes)
+[Equipment Type](Equipment-Type-Routes)
 
 [Equipment](Equipment-Routes)
 
-[User](User Routes)
+[User](User-Routes)
 
-[Loan](Loan Routes)
+[Loan](Loan-Routes)
 
-[Log](Log Routes)
+[Log](Log-Routes)
 
 **Notes:**
 
