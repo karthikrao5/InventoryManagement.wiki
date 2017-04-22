@@ -1,6 +1,6 @@
-# # Equipment Type (/equipmenttypes)
+# # User (/users)
 
-* **POST /equipmenttypes**
+* **POST /users**
 
 Slim framework directs the request to create() in src/Controller/EquipmentTypeController.php.
 
@@ -159,17 +159,17 @@ Sample request JSON:
       }
     }
 
-* **GET /equipmenttypes/?field=value**
+* **GET /users/?field=value**
 
-Slim framework directs the request to find() in src/Controller/EquipmentTypeController.php
+Slim framework directs the request to find() in src/Controller/UserController.php
 
-find() calls getEquipmentType() in src/Core/CoreService.php (line 31 in EquipmentTypeController.php), which then calls getEquipmentType() in src/Core/DAO.php (line 519 in CoreService.php).
+find() calls getUser() in src/Core/CoreService.php (line 48 in UserController.php), which then calls getUser() in src/Core/DAO.php (line 115 in CoreService.php). 
 
 **Input:** URL query parameters is under the format: /?field=value. Spaces are denoted with underscores (_) and additional key, value parameters are separated by &. If URL query parameter is empty, this route performs “Get all”.
 
-**Output:** JSON document with following keys: “ok” - boolean, “msg” - string (message), “n” - integer (number of equipment types), “equipment_types” - array of Equipment Type documents.
+**Output:** JSON document with following keys: “ok” - boolean, “msg” - string (message), “n” - integer (number of users), “users” - array of User documents.
 
-* **PUT /equipmenttypes**
+* **PUT /users**
 
 Slim framework directs the request to updateOne() in src/Controller/EquipmentTypeController.php
 
@@ -258,7 +258,7 @@ Sample request JSON:
 **Output:**
 JSON document with following keys: “ok” - boolean, “msg” - string (message), “updated_equipment_type” - updated Equipment Type document.
 
-* **DELETE/equipmenttypes**
+* **DELETE/users**
 
 Slim framework directs the request to delete() in src/Controller/EquipmentTypeController.php
 
