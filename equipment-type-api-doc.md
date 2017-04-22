@@ -18,7 +18,7 @@ Each Equipment Type Attribute in Equipment Type document must have unique name.
 "enum" - true = set, false = unset. Enforces value of Equipment Attribute to be one of the 'enum_values' element.
 "enum_values" - If enum is set, value of Equipment Attribute must be one of the 'enum_values' element.
 
-* "data_type" is unsupported due to current way of searching.
+"data_type" is unsupported due to current way of searching.
 Nested search (searching for attribute's fields) and conditional search is not possible.
 This is one of the milestone on next release.
 
