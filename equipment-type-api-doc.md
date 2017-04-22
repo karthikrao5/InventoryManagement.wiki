@@ -1,6 +1,6 @@
 # # Equipment Type (/equipmenttypes)
 
-* POST /equipmenttypes
+* **POST /equipmenttypes**
 
 Slim framework directs the request to create() in src/Controller/EquipmentTypeController.php.
 
@@ -159,7 +159,7 @@ create() calls createEquipmentType() in src/Core/CoreService.php (line 58 in Equ
       }
     }
 
-* GET /equipments/?field=value
+* **GET /equipments/?field=value**
 
 Slim framework directs the request to find() in src/Controller/EquipmentTypeController.php
 
@@ -169,7 +169,7 @@ find() calls getEquipmentType() in src/Core/CoreService.php (line 31 in LogContr
 
 **Output:** JSON document with following keys: “ok” - boolean, “msg” - string (message), “n” - integer (number of equipment types), “equipment_types” - array of Equipment Type documents.
 
-* PUT /equipmenttypes
+* **PUT /equipmenttypes**
 
 **Input:**
 
@@ -251,4 +251,4 @@ find() calls getEquipmentType() in src/Core/CoreService.php (line 31 in LogContr
     	]
     }
 
-* DELETE/equipmenttypes
+* **DELETE/equipmenttypes**
