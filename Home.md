@@ -1,3 +1,3 @@
 Welcome to the InventoryManagement wiki!
 
-[v1 Documentation](API-Documentation)
+[v1 Documentation](v1-API-Documentation)
