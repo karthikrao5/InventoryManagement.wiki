@@ -159,7 +159,7 @@ Sample request JSON:
       }
     }
 
-* **GET /equipments/?field=value**
+* **GET /equipmenttypes/?field=value**
 
 Slim framework directs the request to find() in src/Controller/EquipmentTypeController.php
 
