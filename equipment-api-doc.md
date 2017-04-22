@@ -2,101 +2,75 @@
 
 * **POST /equipments**
 
-Slim framework directs the request to create() in src/Controller/EquipmentTypeController.php.
+Slim framework directs the request to create() in src/Controller/EquipmentController.php.
 
-create() calls createEquipmentType() in src/Core/CoreService.php (line 58 in EquipmentTypeController.php), which then calls createEquipmentType() in src/Core/DAO.php (line 509 CoreService.php).
+create() calls createEquipment() in src/Core/CoreService.php (line 139 in EquipmentController.php), which then calls createEquipment() in src/Core/DAO.php (line 322 CoreService.php).
 
 **Input:**
 
-Unique identifiers are "name" and "_id". "_id" is used internally.
-Each Equipment Type Attribute in Equipment Type document must have unique name.
-
-"required" - Forces Equipment to have an attribute.
-"unique" - Enforces uniqueness of given Equipment Attribute. For example, laptop's serial number.
-"data_type" - Not supported in current version. It is required to have 'data_type' field in request JSON but it is unused and unchecked.
-"regex" - Enforces value of Equipment Attribute to follow regex format.
-"enum" - true = set, false = unset. Enforces value of Equipment Attribute to be one of the 'enum_values' element.
-"enum_values" - If enum is set, value of Equipment Attribute must be one of the 'enum_values' element.
-
-"data_type" is unsupported due to current way of searching.
-Nested search (searching for attribute's fields) and conditional search is not possible.
-This is one of the milestone on next release.
+Unique identifiers are "department_tag", "gt_tag", and "_id". "_id" is set by the system and used internally.
+Attribute's name and value are checked by the system using Equipment Type Attribute information.
 
 Sample request JSON:
 
     {
-      "name" : "laptop",
-      "comments" : "some comments here.",
-      "equipment_type_attributes": [
-        {
-          "name": "serial_number",
-          "required": true,
-          "unique": true,
-          "data_type" : "string",
-          "regex" : "some regex string",
-          "help_comment" : "some comment",
-          "enum" : false,
-          "enum_values" : [
-            "value1", "value2", "value3"
-          ]
-        },
-        {
-          "name": "serial_number1",
-          "required": true,
-          "unique": true,
-          "data_type" : "string",
-          "regex" : "some regex string",
-          "help_comment" : "some comment",
-          "enum" : false,
-          "enum_values" : [
-            "value1", "value2", "value3"
-          ]
-        }
-      ]
+    	"department_tag" : "math-12342",
+    	"gt_tag" : null,
+    	"equipment_type_name" : "laptop",
+    	"comments" : "some comment",
+
+    	"attributes" : [
+    		{
+    			"name" : "serial_number",
+    			"value" : "DS6AF5DS4F6-454645DSF"
+    		},
+    		{
+    			"name" : "serial_number1",
+    			"value" : "DS6AF5DS4F6-454645DSF"
+    		}
+    	]
     }
 
 **Output:**
 
     {
       "ok": true,
-      "message": "Successfully created EquipmentType 'laptop' !",
-      "equipment_type": {
+      "message": "Successfully created Equipment 'math-12342'.",
+      "equipment": {
         "_id": {
-          "$id": "58fba0747f8b9ac057b09636"
+          "$id": "58fbaa6e7f8b9ac057b0963c"
         },
-        "name": "laptop",
-        "comments": "some comments here.",
-        "equipment_type_attributes": [
+        "department_tag": "math-12342",
+        "gt_tag": null,
+        "equipment_type_name": "laptop",
+        "comments": "some comment",
+        "attributes": [
           {
             "_id": {
-              "$id": "58fba0747f8b9ac057b09637"
+              "$id": "58fbaa6e7f8b9ac057b0963d"
             },
             "name": "serial_number",
-            "required": true,
-            "unique": true,
-            "data_type": "string",
-            "regex": "some regex string",
-            "help_comment": "some comment",
-            "enum": false,
-            "enum_values": [
-              "value1",
-              "value2",
-              "value3"
-            ],
+            "value": "DS6AF5DS4F6-454645DSF",
+            "equipment_type_attribute_id": {
+              "$id": "58fbaa697f8b9ac457b09637"
+            },
             "equipment_type_id": {
-              "$id": "58fba0747f8b9ac057b09636"
+              "$id": "58fbaa697f8b9ac457b09636"
+            },
+            "equipment_id": {
+              "$id": "58fbaa6e7f8b9ac057b0963c"
             },
             "logs": [
               {
                 "_id": {
-                  "$id": "58fba0747f8b9ac057b09638"
+                  "$id": "58fbaa6e7f8b9ac057b0963e"
                 },
                 "reference_id": {
-                  "$id": "58fba0747f8b9ac057b09637"
+                  "$id": "58fbaa6e7f8b9ac057b0963d"
                 },
-                "document_type": "equipment_type_attribute",
+                "document_type": "equipment_attribute",
                 "action_type": "create",
-                "timestamp": "2017-04-22 14:27:00",
+                "timestamp": "2017-04-22 15:09:34",
                 "action_by": "some_user",
                 "action_via": "hard coded web",
                 "changes": []
@@ -105,34 +79,30 @@ Sample request JSON:
           },
           {
             "_id": {
-              "$id": "58fba0747f8b9ac057b09639"
+              "$id": "58fbaa6e7f8b9ac057b0963f"
             },
             "name": "serial_number1",
-            "required": true,
-            "unique": true,
-            "data_type": "string",
-            "regex": "some regex string",
-            "help_comment": "some comment",
-            "enum": false,
-            "enum_values": [
-              "value1",
-              "value2",
-              "value3"
-            ],
+            "value": "DS6AF5DS4F6-454645DSF",
+            "equipment_type_attribute_id": {
+              "$id": "58fbaa697f8b9ac457b09639"
+            },
             "equipment_type_id": {
-              "$id": "58fba0747f8b9ac057b09636"
+              "$id": "58fbaa697f8b9ac457b09636"
+            },
+            "equipment_id": {
+              "$id": "58fbaa6e7f8b9ac057b0963c"
             },
             "logs": [
               {
                 "_id": {
-                  "$id": "58fba0747f8b9ac057b0963a"
+                  "$id": "58fbaa6e7f8b9ac057b09640"
                 },
                 "reference_id": {
-                  "$id": "58fba0747f8b9ac057b09639"
+                  "$id": "58fbaa6e7f8b9ac057b0963f"
                 },
-                "document_type": "equipment_type_attribute",
+                "document_type": "equipment_attribute",
                 "action_type": "create",
-                "timestamp": "2017-04-22 14:27:00",
+                "timestamp": "2017-04-22 15:09:34",
                 "action_by": "some_user",
                 "action_via": "hard coded web",
                 "changes": []
@@ -140,17 +110,24 @@ Sample request JSON:
             ]
           }
         ],
+        "status": "inventory",
+        "loaned_to": null,
+        "equipment_type_id": {
+          "$id": "58fbaa697f8b9ac457b09636"
+        },
+        "created_on": "2017-04-22 15:09:34",
+        "last_updated": "2017-04-22 15:09:34",
         "logs": [
           {
             "_id": {
-              "$id": "58fba0747f8b9ac057b0963b"
+              "$id": "58fbaa6e7f8b9ac057b09641"
             },
             "reference_id": {
-              "$id": "58fba0747f8b9ac057b09636"
+              "$id": "58fbaa6e7f8b9ac057b0963c"
             },
-            "document_type": "equipment_type",
+            "document_type": "equipment",
             "action_type": "create",
-            "timestamp": "2017-04-22 14:27:00",
+            "timestamp": "2017-04-22 15:09:34",
             "action_by": "some_user",
             "action_via": "hard coded web",
             "changes": []
@@ -161,13 +138,13 @@ Sample request JSON:
 
 * **GET /equipments/?field=value**
 
-Slim framework directs the request to find() in src/Controller/EquipmentTypeController.php
+Slim framework directs the request to find() in src/Controller/EquipmentController.php
 
-find() calls getEquipmentType() in src/Core/CoreService.php (line 31 in EquipmentTypeController.php), which then calls getEquipmentType() in src/Core/DAO.php (line 519 in CoreService.php).
+find() calls getEquipment() in src/Core/CoreService.php (line 76 in EquipmentController.php), which then calls getEquipment() in src/Core/DAO.php (line 332 in CoreService.php).
 
 **Input:** URL query parameters is under the format: /?field=value. Spaces are denoted with underscores (_) and additional key, value parameters are separated by &. If URL query parameter is empty, this route performs “Get all”.
 
-**Output:** JSON document with following keys: “ok” - boolean, “msg” - string (message), “n” - integer (number of equipment types), “equipment_types” - array of Equipment Type documents.
+**Output:** JSON document with following keys: “ok” - boolean, “msg” - string (message), “n” - integer (number of equipments), “equipments” - array of Equipment documents.
 
 * **PUT /equipments**
 
