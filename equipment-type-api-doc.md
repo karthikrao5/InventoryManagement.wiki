@@ -163,13 +163,17 @@ create() calls createEquipmentType() in src/Core/CoreService.php (line 58 in Equ
 
 Slim framework directs the request to find() in src/Controller/EquipmentTypeController.php
 
-find() calls getEquipmentType() in src/Core/CoreService.php (line 31 in LogController.php), which then calls getEquipmentType() in src/Core/DAO.php (line 519 in CoreService.php).
+find() calls getEquipmentType() in src/Core/CoreService.php (line 31 in EquipmentTypeController.php), which then calls getEquipmentType() in src/Core/DAO.php (line 519 in CoreService.php).
 
 **Input:** URL query parameters is under the format: /?field=value. Spaces are denoted with underscores (_) and additional key, value parameters are separated by &. If URL query parameter is empty, this route performs “Get all”.
 
 **Output:** JSON document with following keys: “ok” - boolean, “msg” - string (message), “n” - integer (number of equipment types), “equipment_types” - array of Equipment Type documents.
 
 * **PUT /equipmenttypes**
+
+Slim framework directs the request to updateOne() in src/Controller/EquipmentTypeController.php
+
+updateOne() calls updateEquipmentType() in src/Core/CoreService.php (line 72 in EquipmentTypeController.php), which then calls updateEquipmentType(), updateEquipmentTypeAttribute(), addEquipmentTypeAttribute(), removeEquipmentTypeAttribute() in src/Core/DAO.php (line 566-589 in CoreService.php).
 
 **Input:**
 
@@ -255,6 +259,10 @@ find() calls getEquipmentType() in src/Core/CoreService.php (line 31 in LogContr
 JSON document with following keys: “ok” - boolean, “msg” - string (message), “updated_equipment_type” - updated Equipment Type document.
 
 * **DELETE/equipmenttypes**
+
+Slim framework directs the request to delete() in src/Controller/EquipmentTypeController.php
+
+delete() calls deleteEquipmentType() in src/Core/CoreService.php (line 94 in EquipmentTypeController.php), which then calls  deleteEquipmentType() in src/Core/DAO.php (line 632 in CoreService.php).
 
 **Input:**
 
