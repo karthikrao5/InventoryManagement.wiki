@@ -2,157 +2,173 @@
 
 * **POST /loans**
 
-Slim framework directs the request to create() in src/Controller/EquipmentTypeController.php.
+Slim framework directs the request to create() in src/Controller/LoanController.php.
 
-create() calls createEquipmentType() in src/Core/CoreService.php (line 58 in EquipmentTypeController.php), which then calls createEquipmentType() in src/Core/DAO.php (line 509 CoreService.php).
+create() calls createLoan() in src/Core/CoreService.php (line 32 in LoanController.php), which then calls createLoan() in src/Core/DAO.php (line 238 CoreService.php).
 
 **Input:**
 
-Unique identifiers are "name" and "_id". "_id" is used internally.
-Each Equipment Type Attribute in Equipment Type document must have unique name.
-
-"required" - Forces Equipment to have an attribute.
-"unique" - Enforces uniqueness of given Equipment Attribute. For example, laptop's serial number.
-"data_type" - Not supported in current version. It is required to have 'data_type' field in request JSON but it is unused and unchecked.
-"regex" - Enforces value of Equipment Attribute to follow regex format.
-"enum" - true = set, false = unset. Enforces value of Equipment Attribute to be one of the 'enum_values' element.
-"enum_values" - If enum is set, value of Equipment Attribute must be one of the 'enum_values' element.
-
-"data_type" is unsupported due to current way of searching.
-Nested search (searching for attribute's fields) and conditional search is not possible.
-This is one of the milestone on next release.
-
-Sample request JSON:
+All fields must be presented.
 
     {
-      "name" : "laptop",
-      "comments" : "some comments here.",
-      "equipment_type_attributes": [
-        {
-          "name": "serial_number",
-          "required": true,
-          "unique": true,
-          "data_type" : "string",
-          "regex" : "some regex string",
-          "help_comment" : "some comment",
-          "enum" : false,
-          "enum_values" : [
-            "value1", "value2", "value3"
-          ]
-        },
-        {
-          "name": "serial_number1",
-          "required": true,
-          "unique": true,
-          "data_type" : "string",
-          "regex" : "some regex string",
-          "help_comment" : "some comment",
-          "enum" : false,
-          "enum_values" : [
-            "value1", "value2", "value3"
-          ]
-        }
-      ]
+    	"username" : "bkang61",
+    	"equipments" : [
+    		"58f66d9e7f8b9a5a26c477ec"
+    	],
+    	"loaned_date" : "2017-01-01 00:00:00",
+    	"due_date" : "2017-05-01 23:59:59"
     }
 
 **Output:**
 
-    {
+        {
       "ok": true,
-      "message": "Successfully created EquipmentType 'laptop' !",
-      "equipment_type": {
+      "msg": "Successfully created loan.",
+      "loan": {
         "_id": {
-          "$id": "58fba0747f8b9ac057b09636"
+          "$id": "58fbbbf07f8b9ac357b09638"
         },
-        "name": "laptop",
-        "comments": "some comments here.",
-        "equipment_type_attributes": [
+        "username": "bkang61",
+        "equipments": [
           {
             "_id": {
-              "$id": "58fba0747f8b9ac057b09637"
+              "$id": "58fbaa6e7f8b9ac057b0963c"
             },
-            "name": "serial_number",
-            "required": true,
-            "unique": true,
-            "data_type": "string",
-            "regex": "some regex string",
-            "help_comment": "some comment",
-            "enum": false,
-            "enum_values": [
-              "value1",
-              "value2",
-              "value3"
-            ],
-            "equipment_type_id": {
-              "$id": "58fba0747f8b9ac057b09636"
-            },
-            "logs": [
+            "department_tag": "math-12342",
+            "gt_tag": null,
+            "equipment_type_name": "laptop",
+            "comments": "some comment",
+            "attributes": [
               {
                 "_id": {
-                  "$id": "58fba0747f8b9ac057b09638"
+                  "$id": "58fbaa6e7f8b9ac057b0963d"
                 },
-                "reference_id": {
-                  "$id": "58fba0747f8b9ac057b09637"
+                "name": "serial_number",
+                "value": "DS6AF5DS4F6-454645DSF",
+                "equipment_type_attribute_id": {
+                  "$id": "58fbaa697f8b9ac457b09637"
                 },
-                "document_type": "equipment_type_attribute",
-                "action_type": "create",
-                "timestamp": "2017-04-22 14:27:00",
-                "action_by": "some_user",
-                "action_via": "hard coded web",
-                "changes": []
+                "equipment_type_id": {
+                  "$id": "58fbaa697f8b9ac457b09636"
+                },
+                "equipment_id": {
+                  "$id": "58fbaa6e7f8b9ac057b0963c"
+                },
+                "logs": [
+                  {
+                    "_id": {
+                      "$id": "58fbaa6e7f8b9ac057b0963e"
+                    },
+                    "reference_id": {
+                      "$id": "58fbaa6e7f8b9ac057b0963d"
+                    },
+                    "document_type": "equipment_attribute",
+                    "action_type": "create",
+                    "timestamp": "2017-04-22 15:09:34",
+                    "action_by": "some_user",
+                    "action_via": "hard coded web",
+                    "changes": []
+                  }
+                ]
+              },
+              {
+                "_id": {
+                  "$id": "58fbaa6e7f8b9ac057b0963f"
+                },
+                "name": "serial_number1",
+                "value": "DS6AF5DS4F6-454645DSF",
+                "equipment_type_attribute_id": {
+                  "$id": "58fbaa697f8b9ac457b09639"
+                },
+                "equipment_type_id": {
+                  "$id": "58fbaa697f8b9ac457b09636"
+                },
+                "equipment_id": {
+                  "$id": "58fbaa6e7f8b9ac057b0963c"
+                },
+                "logs": [
+                  {
+                    "_id": {
+                      "$id": "58fbaa6e7f8b9ac057b09640"
+                    },
+                    "reference_id": {
+                      "$id": "58fbaa6e7f8b9ac057b0963f"
+                    },
+                    "document_type": "equipment_attribute",
+                    "action_type": "create",
+                    "timestamp": "2017-04-22 15:09:34",
+                    "action_by": "some_user",
+                    "action_via": "hard coded web",
+                    "changes": []
+                  }
+                ]
               }
-            ]
-          },
-          {
-            "_id": {
-              "$id": "58fba0747f8b9ac057b09639"
-            },
-            "name": "serial_number1",
-            "required": true,
-            "unique": true,
-            "data_type": "string",
-            "regex": "some regex string",
-            "help_comment": "some comment",
-            "enum": false,
-            "enum_values": [
-              "value1",
-              "value2",
-              "value3"
             ],
+            "status": "loaned",
+            "loaned_to": "bkang61",
             "equipment_type_id": {
-              "$id": "58fba0747f8b9ac057b09636"
+              "$id": "58fbaa697f8b9ac457b09636"
             },
+            "created_on": "2017-04-22 15:09:34",
+            "last_updated": "2017-04-22 16:24:16",
             "logs": [
               {
                 "_id": {
-                  "$id": "58fba0747f8b9ac057b0963a"
+                  "$id": "58fbaa6e7f8b9ac057b09641"
                 },
                 "reference_id": {
-                  "$id": "58fba0747f8b9ac057b09639"
+                  "$id": "58fbaa6e7f8b9ac057b0963c"
                 },
-                "document_type": "equipment_type_attribute",
+                "document_type": "equipment",
                 "action_type": "create",
-                "timestamp": "2017-04-22 14:27:00",
+                "timestamp": "2017-04-22 15:09:34",
                 "action_by": "some_user",
                 "action_via": "hard coded web",
                 "changes": []
+              },
+              {
+                "_id": {
+                  "$id": "58fbb9187f8b9ac257b0963c"
+                },
+                "reference_id": {
+                  "$id": "58fbaa6e7f8b9ac057b0963c"
+                },
+                "document_type": "equipment",
+                "action_type": "edit",
+                "timestamp": "2017-04-22 16:12:08",
+                "action_by": "some_user",
+                "action_via": "hard coded web",
+                "changes": [
+                  {
+                    "field_name": "loaned_to",
+                    "old_value": null,
+                    "new_value": "bkang61"
+                  },
+                  {
+                    "field_name": "status",
+                    "old_value": "inventory",
+                    "new_value": "loaned"
+                  }
+                ]
               }
             ]
           }
         ],
+        "loaned_date": "2017-01-01 00:00:00",
+        "due_date": "2017-05-01 23:59:59",
         "logs": [
           {
             "_id": {
-              "$id": "58fba0747f8b9ac057b0963b"
+              "$id": "58fbbbf07f8b9ac357b0963b"
             },
             "reference_id": {
-              "$id": "58fba0747f8b9ac057b09636"
+              "$id": "58fbbbf07f8b9ac357b09638"
             },
-            "document_type": "equipment_type",
+            "document_type": "loan",
             "action_type": "create",
-            "timestamp": "2017-04-22 14:27:00",
-            "action_by": "some_user",
-            "action_via": "hard coded web",
+            "timestamp": "2017-04-22 16:24:16",
+            "action_by": "hardcodedweb",
+            "action_via": "hardcodedweb",
             "changes": []
           }
         ]
