@@ -1,4 +1,4 @@
-### API documentation
+### v1 documentation
 
 This document explains the functionality of backend APIs and I/O formats.
 Use links below to navigate to different documents.
