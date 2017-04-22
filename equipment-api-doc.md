@@ -220,7 +220,7 @@ JSON document with following keys: “ok” - boolean, “msg” - string (messa
 
 Slim framework directs the request to delete() in src/Controller/EquipmentTypeController.php
 
-delete() calls deleteEquipmentType() in src/Core/CoreService.php (line 94 in EquipmentTypeController.php), which then calls  deleteEquipmentType() in src/Core/DAO.php (line 632 in CoreService.php).
+delete() calls deleteEquipment() in src/Core/CoreService.php (line 199 in EquipmentController.php), which then calls  deleteEquipment() in src/Core/DAO.php (line 480 in CoreService.php).
 
 **Input:**
 
