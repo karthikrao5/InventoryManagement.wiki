@@ -251,4 +251,10 @@ find() calls getEquipmentType() in src/Core/CoreService.php (line 31 in LogContr
     	]
     }
 
+**Output:**
+
 * **DELETE/equipmenttypes**
+
+**Input:**
+
+**Output:**
