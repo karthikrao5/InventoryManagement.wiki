@@ -252,6 +252,7 @@ find() calls getEquipmentType() in src/Core/CoreService.php (line 31 in LogContr
     }
 
 **Output:**
+JSON document with following keys: “ok” - boolean, “msg” - string (message), “updated_equipment_type” - updated Equipment Type document.
 
 * **DELETE/equipmenttypes**
 
