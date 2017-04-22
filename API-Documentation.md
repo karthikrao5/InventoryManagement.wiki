@@ -5,7 +5,7 @@ Use links below to navigate to different documents.
 
 [Equipment Type](equipment-type-api-doc)
 
-[Equipment](equipment-api-doc)
+[Equipment](Equipment-Routes)
 
 [User](user-api-doc)
 
