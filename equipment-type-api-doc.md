@@ -1,5 +1,11 @@
 # # Equipment Type (/equipmenttypes)
 
+Equipment type document defines Equipment's attributes.
+This enables the backend to have multiple Equipment Types and each Equipment Type can have the unlimited number of attributes while using fixed number of MongoDB collections (tables in RDBMS).
+
+Equipment Type's attribute has fields to regulate Equipment Attribute's values.
+This is explained in detail in POST request section.
+
 * **POST /equipmenttypes**
 
 Slim framework directs the request to create() in src/Controller/EquipmentTypeController.php.
