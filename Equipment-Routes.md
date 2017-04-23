@@ -4,7 +4,6 @@ Equipment document is simply a data holder that is depended on Equipment Type do
 Each attribute values in Equipment document is checked against Equipment Type Attribute's fields.
 
 ## **POST /equipments**
-[create an anchor](#POST-/equipments)
 
 Slim framework directs the request to create() in src/Controller/EquipmentController.php.
 
@@ -140,7 +139,7 @@ Sample request JSON:
       }
     }
 
-* **GET /equipments/?field=value**
+## **GET /equipments/?field=value**
 
 Slim framework directs the request to find() in src/Controller/EquipmentController.php
 
@@ -154,7 +153,7 @@ This API searches for exact match and does not support nested search or conditio
 
 **Output:** JSON document with following keys: “ok” - boolean, “msg” - string (message), “n” - integer (number of equipments), “equipments” - array of Equipment documents.
 
-* **PUT /equipments**
+## **PUT /equipments**
 
 Slim framework directs the request to updateOne() in src/Controller/EquipmentController.php
 
@@ -220,7 +219,7 @@ Sample request JSON:
 **Output:**
 JSON document with following keys: “ok” - boolean, “msg” - string (message), “updated_equipment” - updated Equipment document.
 
-* **DELETE/equipments**
+## **DELETE/equipments**
 
 Slim framework directs the request to delete() in src/Controller/EquipmentTypeController.php
 
