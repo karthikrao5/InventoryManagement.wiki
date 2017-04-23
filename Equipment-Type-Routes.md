@@ -165,7 +165,7 @@ Sample request JSON:
       }
     }
 
-* **GET /equipmenttypes/?field=value**
+## **GET /equipmenttypes/?field=value**
 
 Slim framework directs the request to find() in src/Controller/EquipmentTypeController.php
 
@@ -264,7 +264,7 @@ Sample request JSON:
 **Output:**
 JSON document with following keys: “ok” - boolean, “msg” - string (message), “updated_equipment_type” - updated Equipment Type document.
 
-* **DELETE/equipmenttypes**
+## **DELETE/equipmenttypes**
 
 Slim framework directs the request to delete() in src/Controller/EquipmentTypeController.php
 
