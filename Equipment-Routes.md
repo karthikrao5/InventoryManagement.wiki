@@ -1,5 +1,8 @@
 # # Equipment (/equipments)
 
+[POST](#POST-/equipments)
+[DELETE](#DELETE-/equipments)
+
 Equipment document is simply a data holder that is depended on Equipment Type document.
 Each attribute values in Equipment document is checked against Equipment Type Attribute's fields.
 
