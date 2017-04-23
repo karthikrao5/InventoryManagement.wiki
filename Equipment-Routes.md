@@ -4,6 +4,7 @@ Equipment document is simply a data holder that is depended on Equipment Type do
 Each attribute values in Equipment document is checked against Equipment Type Attribute's fields.
 
 * **POST /equipments**
+[create an anchor](#POST-/equipments)
 
 Slim framework directs the request to create() in src/Controller/EquipmentController.php.
 
