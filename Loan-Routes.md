@@ -13,10 +13,9 @@ All fields must be presented.
     {
     	"username" : "bkang61",
     	"equipments" : [
-    		"58f66d9e7f8b9a5a26c477ec"
+    		"58fbd1477f8b9ac357b09640"
     	],
-    	"loaned_date" : "2017-01-01 00:00:00",
-    	"due_date" : "2017-05-01 23:59:59"
+        "due_date" : "2017-05-01 23:59:59"
     }
 
 **Output:**
@@ -26,13 +25,13 @@ All fields must be presented.
       "msg": "Successfully created loan.",
       "loan": {
         "_id": {
-          "$id": "58fbbbf07f8b9ac357b09638"
+          "$id": "58fbeff87f8b9ac557b09644"
         },
         "username": "bkang61",
         "equipments": [
           {
             "_id": {
-              "$id": "58fbaa6e7f8b9ac057b0963c"
+              "$id": "58fbd1477f8b9ac357b09640"
             },
             "department_tag": "math-12342",
             "gt_tag": null,
@@ -41,30 +40,30 @@ All fields must be presented.
             "attributes": [
               {
                 "_id": {
-                  "$id": "58fbaa6e7f8b9ac057b0963d"
+                  "$id": "58fbd1477f8b9ac357b09641"
                 },
                 "name": "serial_number",
                 "value": "DS6AF5DS4F6-454645DSF",
                 "equipment_type_attribute_id": {
-                  "$id": "58fbaa697f8b9ac457b09637"
+                  "$id": "58fbd1337f8b9ac257b09643"
                 },
                 "equipment_type_id": {
-                  "$id": "58fbaa697f8b9ac457b09636"
+                  "$id": "58fbd1337f8b9ac257b09642"
                 },
                 "equipment_id": {
-                  "$id": "58fbaa6e7f8b9ac057b0963c"
+                  "$id": "58fbd1477f8b9ac357b09640"
                 },
                 "logs": [
                   {
                     "_id": {
-                      "$id": "58fbaa6e7f8b9ac057b0963e"
+                      "$id": "58fbd1477f8b9ac357b09642"
                     },
                     "reference_id": {
-                      "$id": "58fbaa6e7f8b9ac057b0963d"
+                      "$id": "58fbd1477f8b9ac357b09641"
                     },
                     "document_type": "equipment_attribute",
                     "action_type": "create",
-                    "timestamp": "2017-04-22 15:09:34",
+                    "timestamp": "2017-04-22 17:55:19",
                     "action_by": "some_user",
                     "action_via": "hard coded web",
                     "changes": []
@@ -73,30 +72,30 @@ All fields must be presented.
               },
               {
                 "_id": {
-                  "$id": "58fbaa6e7f8b9ac057b0963f"
+                  "$id": "58fbd1477f8b9ac357b09643"
                 },
                 "name": "serial_number1",
                 "value": "DS6AF5DS4F6-454645DSF",
                 "equipment_type_attribute_id": {
-                  "$id": "58fbaa697f8b9ac457b09639"
+                  "$id": "58fbd1337f8b9ac257b09645"
                 },
                 "equipment_type_id": {
-                  "$id": "58fbaa697f8b9ac457b09636"
+                  "$id": "58fbd1337f8b9ac257b09642"
                 },
                 "equipment_id": {
-                  "$id": "58fbaa6e7f8b9ac057b0963c"
+                  "$id": "58fbd1477f8b9ac357b09640"
                 },
                 "logs": [
                   {
                     "_id": {
-                      "$id": "58fbaa6e7f8b9ac057b09640"
+                      "$id": "58fbd1477f8b9ac357b09644"
                     },
                     "reference_id": {
-                      "$id": "58fbaa6e7f8b9ac057b0963f"
+                      "$id": "58fbd1477f8b9ac357b09643"
                     },
                     "document_type": "equipment_attribute",
                     "action_type": "create",
-                    "timestamp": "2017-04-22 15:09:34",
+                    "timestamp": "2017-04-22 17:55:19",
                     "action_by": "some_user",
                     "action_via": "hard coded web",
                     "changes": []
@@ -107,35 +106,35 @@ All fields must be presented.
             "status": "loaned",
             "loaned_to": "bkang61",
             "equipment_type_id": {
-              "$id": "58fbaa697f8b9ac457b09636"
+              "$id": "58fbd1337f8b9ac257b09642"
             },
-            "created_on": "2017-04-22 15:09:34",
-            "last_updated": "2017-04-22 16:24:16",
+            "created_on": "2017-04-22 17:55:19",
+            "last_updated": "2017-04-22 20:06:16",
             "logs": [
               {
                 "_id": {
-                  "$id": "58fbaa6e7f8b9ac057b09641"
+                  "$id": "58fbd1477f8b9ac357b09645"
                 },
                 "reference_id": {
-                  "$id": "58fbaa6e7f8b9ac057b0963c"
+                  "$id": "58fbd1477f8b9ac357b09640"
                 },
                 "document_type": "equipment",
                 "action_type": "create",
-                "timestamp": "2017-04-22 15:09:34",
+                "timestamp": "2017-04-22 17:55:19",
                 "action_by": "some_user",
                 "action_via": "hard coded web",
                 "changes": []
               },
               {
                 "_id": {
-                  "$id": "58fbb9187f8b9ac257b0963c"
+                  "$id": "58fbeff87f8b9ac557b09646"
                 },
                 "reference_id": {
-                  "$id": "58fbaa6e7f8b9ac057b0963c"
+                  "$id": "58fbd1477f8b9ac357b09640"
                 },
                 "document_type": "equipment",
                 "action_type": "edit",
-                "timestamp": "2017-04-22 16:12:08",
+                "timestamp": "2017-04-22 20:06:16",
                 "action_by": "some_user",
                 "action_via": "hard coded web",
                 "changes": [
@@ -154,19 +153,20 @@ All fields must be presented.
             ]
           }
         ],
-        "loaned_date": "2017-01-01 00:00:00",
         "due_date": "2017-05-01 23:59:59",
+        "loaned_date": "2017-04-22 20:06:16",
+        "is_returned": false,
         "logs": [
           {
             "_id": {
-              "$id": "58fbbbf07f8b9ac357b0963b"
+              "$id": "58fbeff87f8b9ac557b09647"
             },
             "reference_id": {
-              "$id": "58fbbbf07f8b9ac357b09638"
+              "$id": "58fbeff87f8b9ac557b09644"
             },
             "document_type": "loan",
             "action_type": "create",
-            "timestamp": "2017-04-22 16:24:16",
+            "timestamp": "2017-04-22 20:06:16",
             "action_by": "hardcodedweb",
             "action_via": "hardcodedweb",
             "changes": []
@@ -195,6 +195,9 @@ update() calls updateLoan() in src/Core/CoreService.php (line 53 in LoanControll
 
 **Input:**
 
+"_id" must be presented.
+In "update_loan", setting "is_returned" to true updates equipments' status and loaned_to fields.
+
 Sample request JSON:
 
     {
@@ -202,7 +205,8 @@ Sample request JSON:
 
         "update_loan" : {
             "loaned_date" : "2017-01-01 00:00:00",
-            "due_date" : "2017-01-01 00:00:00"
+            "due_date" : "2017-01-01 00:00:00",
+            "is_returned" : true
         },
 
         "add_equipments" : [
