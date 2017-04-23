@@ -175,7 +175,7 @@ find() calls getEquipmentType() in src/Core/CoreService.php (line 31 in Equipmen
 
 **Output:** JSON document with following keys: “ok” - boolean, “msg” - string (message), “n” - integer (number of equipment types), “equipment_types” - array of Equipment Type documents.
 
-* **PUT /equipmenttypes**
+## **PUT /equipmenttypes**
 
 Slim framework directs the request to updateOne() in src/Controller/EquipmentTypeController.php
 
