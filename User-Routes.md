@@ -1,6 +1,6 @@
 # # User (/users)
 
-* **POST /users**
+## **POST /users**
 
 Slim framework directs the request to create() in src/Controller/UserController.php.
 
@@ -48,7 +48,7 @@ Sample request JSON:
       }
     }
 
-* **GET /users/?field=value**
+## **GET /users/?field=value**
 
 Slim framework directs the request to find() in src/Controller/UserController.php
 
@@ -61,7 +61,7 @@ This API searches for the exact match and does not support nested search or cond
 
 **Output:** JSON document with following keys: “ok” - boolean, “msg” - string (message), “n” - integer (number of users), “users” - array of User documents.
 
-* **PUT /users**
+## **PUT /users**
 
 Slim framework directs the request to update() in src/Controller/UserController.php
 
@@ -102,7 +102,7 @@ Either '_id' or 'username' must be present in the request JSON as an identifier.
 **Output:**
 JSON document with following keys: “ok” - boolean, “msg” - string (message), “user” - updated User document.
 
-* **DELETE/users**
+## **DELETE/users**
 
 Slim framework directs the request to delete() in src/Controller/UserController.php
 
