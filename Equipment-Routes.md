@@ -147,6 +147,7 @@ find() calls getEquipment() in src/Core/CoreService.php (line 76 in EquipmentCon
 
 **Input:** URL query parameters is under the format: /?field=value. Spaces are denoted with underscores (_) and additional key, value parameters are separated by &. If URL query parameter is empty, this route performs “Get all”.
 
+### **Issues**
 This API searches for exact match and does not support nested search or conditional search.
 'searchField' cannot be a field in 'equipment_attributes'.
 'searchField' can be "department_tag", "gt_tag", "equipment_type_name", "status", "loaned_to", "created_on", "last_updated", "comment".
