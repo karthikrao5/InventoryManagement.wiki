@@ -6,7 +6,7 @@ This enables the backend to have multiple Equipment Types and each Equipment Typ
 Equipment Type's attribute has fields to regulate Equipment Attribute's values.
 This is explained in detail in POST request section.
 
-* **POST /equipmenttypes**
+## **POST /equipmenttypes**
 
 Slim framework directs the request to create() in src/Controller/EquipmentTypeController.php.
 
