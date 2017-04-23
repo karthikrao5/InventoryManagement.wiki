@@ -15,6 +15,7 @@ All fields must be presented.
     	"equipments" : [
     		"58fbd1477f8b9ac357b09640"
     	],
+        "isReturn" : false,
         "due_date" : "2017-05-01 23:59:59"
     }
 
