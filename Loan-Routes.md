@@ -1,6 +1,6 @@
 # # Loan (/loans)
 
-* **POST /loans**
+## **POST /loans**
 
 Slim framework directs the request to create() in src/Controller/LoanController.php.
 
@@ -176,7 +176,7 @@ All fields must be presented.
       }
     }
 
-* **GET /loans/?field=value**
+## **GET /loans/?field=value**
 Slim framework directs the request to get() in src/Controller/LoanController.php
 
 get() calls getLoan() in src/Core/CoreService.php (line 70 in LoanController.php), which then calls getLoan() in src/Core/DAO.php (line 232 in CoreService.php).
@@ -188,7 +188,7 @@ This API searches for the exact match and does not support nested search or cond
 
 **Output:** JSON document with following keys: “ok” - boolean, “msg” - string (message), “n” - integer (number of loans), “loans” - array of Loan documents.
 
-* **PUT /loans**
+## **PUT /loans**
 
 Slim framework directs the request to update() in src/Controller/LoanController.php
 
@@ -222,7 +222,7 @@ Sample request JSON:
 **Output:**
 JSON document with following keys: “ok” - boolean, “msg” - string (message), “loan” - updated Loan document.
 
-* **DELETE/loans**
+## **DELETE/loans**
 
 Slim framework directs the request to delete() in src/Controller/LoanController.php
 
