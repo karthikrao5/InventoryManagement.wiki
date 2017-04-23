@@ -3,3 +3,4 @@
 
 ## API Back-end
 1. There is no input validation for any of the controllers. If you were to enter an equipment with the same name, it will add a duplicate.
+2. No validation on delete for equipment. If an item is loaned to a user, you can still delete the item. May cause broken links since the user document contains the MongoId of the equipment that is currently loaned out and previous loans.
