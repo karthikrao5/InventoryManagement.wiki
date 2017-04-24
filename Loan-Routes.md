@@ -1,4 +1,4 @@
-# # Loan (/loans)
+# Loan (/loans)
 
 ## **POST /loans**
 
