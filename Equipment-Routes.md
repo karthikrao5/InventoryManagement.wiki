@@ -227,7 +227,7 @@ Sample request JSON:
 **Output:**
 JSON document with following keys: “ok” - boolean, “msg” - string (message), “updated_equipment” - updated Equipment document.
 
-## **DELETE/equipments**
+## **DELETE /equipments**
 
 Slim framework directs the request to delete() in src/Controller/EquipmentTypeController.php
 
