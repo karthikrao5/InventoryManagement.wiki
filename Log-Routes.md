@@ -1,4 +1,4 @@
-# # Log (/logs)
+# Log (/logs)
 
 ## **GET /logs/?params**
 
