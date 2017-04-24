@@ -1,4 +1,4 @@
-# # Equipment Type (/equipmenttypes)
+# Equipment Type (/equipmenttypes)
 
 Equipment type document defines Equipment's attributes.
 This enables the backend to have multiple Equipment Types and each Equipment Type can have the unlimited number of attributes while using fixed number of MongoDB collections (tables in RDBMS).
