@@ -1,6 +1,6 @@
 # # Log (/logs)
 
-## **GET /logs/?field=value**
+## **GET /logs/?params**
 
 Slim framework directs the request to find() in src/Controller/LogController.php
 
